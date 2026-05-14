@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#007bff">
+  <title>Health Finder Telangana</title>
+
+  <!-- Favicon (Simple Heart Icon) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 20C40 10 25 10 20 25C15 40 30 50 30 70C30 85 40 95 50 95S70 85 70 70C70 50 85 40 90 25C95 10 80 10 70 20' fill='%23dc3545' stroke='%23fff' stroke-width='2'/></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 20C40 10 25 10 20 25C15 40 30 50 30 70C30 85 40 95 50 95S70 85 70 70C70 50 85 40 90 25C95 10 80 10 70 20' fill='%23dc3545' stroke='%23fff' stroke-width='2'/></svg>">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --primary: #007bff; --primary-dark: #0056b3;
+      --success: #28a745; --danger: #dc3545;
+      --dark: #212529; --light: #f8f9fa; --gray: #6c757d;
+      --bg: #f0f4f8; --card-bg: #ffffff;
+      --border: #dee2e6;
+    }
+    [data-theme="dark"] {
+      --primary: #0d6efd; --primary-dark: #0a58ca;
+      --success: #198754; --danger: #dc3545;
+      --dark: #f8f9fa; --light: #212529; --gray: #adb5bd;
+      --bg: #121212; --card-bg: #1e1e1e; --border: #444;
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg), #bbdefb);
+      color: var(--dark);
+      padding: 20px;
+      min-height: 100vh;
+      transition: background 0.5s;
+    }
+    [data-theme="dark"] body {
+      background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 20px auto;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Logo & Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .logo {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 15px;
+      display: block;
+    }
+    .logo svg { width: 100%; height: 100%; }
+    .header h1 {
+      font-weight: 600;
+      font-size: 1.9rem;
+      margin: 0;
+    }
+    .header .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+
+    /* Welcome Message */
+    .welcome {
+      text-align: center;
+      padding: 15px;
+      background: rgba(255,255,255,0.9);
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    [data-theme="dark"] .welcome {
+      background: rgba(30,30,30,0.9);
+      color: #90caf9;
+    }
+
+    .controls {
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: #f8f9fa;
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] .controls { background: #2d2d2d; }
+
+    .login-area { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,123,255,.4);
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+    .btn-danger:hover {
+      background: #c82333;
+      box-shadow: 0 6px 20px rgba(220,53,69,.4);
+    }
+    .theme-toggle {
+      background: var(--gray);
+      color: white;
+      font-size: 18px;
+      padding: 12px 16px;
+    }
+
+    .search-area {
+      padding: 30px;
+      display: none;
+      animation: slideDown 0.5s ease-out;
+    }
+    .search-area.active { display: block; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 0.95rem;
+    }
+    select, input[type="text"], input[type="email"], input[type="date"], input[type="time"] {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 16px;
+      margin-bottom: 16px;
+      transition: all 0.3s;
+      background: white;
+    }
+    select:focus, input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0,123,255,.2);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: #e9ecef;
+      color: #495057;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 30px;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    #results { min-height: 120px; position: relative; }
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--gray);
+    }
+    .spinner {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+      border: 4px solid #f0f0f0;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 1000px; } }
+
+    .doctor-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 16px;
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.4s ease-out;
+    }
+    .doctor-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0,0,0,.15);
+      border-color: var(--primary);
+    }
+    .doc-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #e3f2fd url('https://via.placeholder.com/70?text=Dr') center/cover;
+      flex-shrink: 0;
+      border: 3px solid var(--primary);
+    }
+    .doc-info { flex: 1; }
+    .doc-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    .doc-spec {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 6px;
+    }
+    .doc-address {
+      font-size: 13px;
+      color: #6c757d;
+      margin-bottom: 10px;
+    }
+    .doc-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .rating { color: #ffc107; font-weight: 600; }
+    .fee { font-weight: 700; color: var(--success); }
+    .book-btn {
+      background: var(--success);
+      color: white;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      align-self: flex-end;
+      border-radius: 30px;
+    }
+    .book-btn:hover {
+      background: #218838;
+      transform: scale(1.05);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.7);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: var(--card-bg);
+      width: 90%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+      animation: slideUp 0.4s ease-out;
+      box-shadow: 0 20px 50px rgba(0,0,0,.3);
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 26px;
+      color: #aaa;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .close:hover { color: #000; }
+
+    .no-results {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .controls { flex-direction: column; align-items: stretch; }
+      .login-area { margin: 10px 0 0; justify-content: center; }
+      .doctor-card { flex-direction: column; text-align: center; }
+      .doc-img { margin: 0 auto; }
+      .doc-meta { justify-content: center; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Beautiful Logo SVG -->
+    <div class="header">
+      <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Heart -->
+        <path d="M50 20C40 10 25 10 20 25C15 40 30 50 30 70C30 85 40 95 50 95S70 85 70 70C70 50 85 40 90 25C95 10 80 10 70 20" fill="#dc3545" stroke="#fff" stroke-width="2"/>
+        <!-- Stethoscope -->
+        <circle cx="50" cy="50" r="8" fill="#fff" opacity="0.8"/>
+        <path d="M50 58 L50 70 M50 50 L60 55 M50 50 L40 55" stroke="#dc3545" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h1>Medicover Telangana</h1>
+      <p class="subtitle">Find verified specialists instantly</p>
+    </div>
+
+    <!-- Welcome Message -->
+    <div class="welcome" id="welcomeMsg">
+      Welcome, <span id="userDisplay"></span>!
+    </div>
+
+    <div class="controls">
+      <div class="login-area">
+        <button id="loginBtn" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <button id="logoutBtn" class="btn-danger" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <div id="searchArea" class="search-area">
+      <label for="problem">Health Issue</label>
+      <select id="problem">
+        <option value="">Select issue...</option>
+        <option value="throat pain">Throat Pain (ENT)</option>
+        <option value="ear pain">Ear Pain (ENT)</option>
+        <option value="headache">Headache (Neurology)</option>
+        <option value="stomach pain">Stomach Pain (Gastroenterology)</option>
+        <option value="eye pain">Eye Pain (Ophthalmology)</option>
+        <option value="chest pain">Chest Pain (Cardiology)</option>
+        <option value="joint pain">Joint Pain (Orthopaedics)</option>
+        <option value="back pain">Back Pain (Orthopaedics)</option>
+        <option value="skin rash">Skin Rash (Dermatology)</option>
+        <option value="hair loss">Hair Loss (Dermatology)</option>
+        <option value="diabetes">Diabetes (Endocrinology)</option>
+        <option value="thyroid">Thyroid Disorder (Endocrinology)</option>
+        <option value="fever">Fever (General Medicine)</option>
+        <option value="cough">Cough / Cold (General Medicine)</option>
+        <option value="kidney stones">Kidney Stones (Urology)</option>
+        <option value="urinary infection">Urinary Infection (Urology)</option>
+        <option value="depression">Depression (Psychiatry)</option>
+        <option value="anxiety">Anxiety (Psychiatry)</option>
+        <option value="pregnancy check">Pregnancy Check (Gynaecology)</option>
+        <option value="menstrual issue">Menstrual Issue (Gynaecology)</option>
+        <option value="dental pain">Dental Pain (Dentistry)</option>
+        <option value="gum bleeding">Gum Bleeding (Dentistry)</option>
+        <option value="child fever">Child Fever (Paediatrics)</option>
+        <option value="child vaccination">Child Vaccination (Paediatrics)</option>
+        <option value="asthma">Asthma (Pulmonology)</option>
+        <option value="copd">COPD (Pulmonology)</option>
+        <option value="arthritis">Arthritis (Rheumatology)</option>
+        <option value="gout">Gout (Rheumatology)</option>
+        <option value="high blood pressure">High Blood Pressure (Cardiology)</option>
+        <option value="high cholesterol">High Cholesterol (Cardiology)</option>
+        <option value="obesity">Obesity (General Medicine)</option>
+        <option value="malnutrition">Malnutrition (General Medicine)</option>
+        <option value="influenza">Influenza (General Medicine)</option>
+        <option value="covid symptoms">COVID-19 Symptoms (General Medicine)</option>
+        <option value="breast cancer">Breast Cancer (Oncology)</option>
+        <option value="lung cancer">Lung Cancer (Oncology)</option>
+        <option value="prostate cancer">Prostate Cancer (Oncology)</option>
+        <option value="stroke">Stroke (Neurology)</option>
+        <option value="respiratory infection">Respiratory Infection (Pulmonology)</option>
+        <option value="malaria">Malaria (General Medicine)</option>
+        <option value="tuberculosis">Tuberculosis (Pulmonology)</option>
+        <option value="hiv aids">HIV/AIDS (General Medicine)</option>
+        <option value="hepatitis">Hepatitis (Gastroenterology)</option>
+        <option value="measles">Measles (Paediatrics)</option>
+        <option value="dengue">Dengue (General Medicine)</option>
+        <option value="drug abuse">Drug Abuse (Psychiatry)</option>
+        <option value="stress">Stress (Psychiatry)</option>
+        <option value="hypertension">Hypertension (Cardiology)</option>
+        <option value="heart failure">Heart Failure (Cardiology)</option>
+        <option value="chronic kidney disease">Chronic Kidney Disease (Nephrology)</option>
+        <option value="liver cirrhosis">Liver Cirrhosis (Gastroenterology)</option>
+        <option value="osteoporosis">Osteoporosis (Orthopaedics)</option>
+      </select>
+
+      <label for="location">City in Telangana</label>
+      <select id="location">
+        <option value="">Select city...</option>
+        <option value="hyderabad">Hyderabad</option>
+        <option value="warangal">Warangal</option>
+        <option value="nizamabad">Nizamabad</option>
+        <option value="khammam">Khammam</option>
+        <option value="karimnagar">Karimnagar</option>
+        <option value="ramagundam">Ramagundam</option>
+        <option value="mahbubnagar">Mahbubnagar</option>
+        <option value="nalgonda">Nalgonda</option>
+        <option value="adilabad">Adilabad</option>
+        <option value="suryapet">Suryapet</option>
+        <option value="miryalaguda">Miryalaguda</option>
+        <option value="jagtial">Jagtial</option>
+        <option value="siddipet">Siddipet</option>
+        <option value="bhadradri">Bhadradri Kothagudem</option>
+        <option value="medak">Medak</option>
+        <option value="kamareddy">Kamareddy</option>
+        <option value="mancherial">Mancherial</option>
+        <option value="peddapalli">Peddapalli</option>
+        <option value="jangaon">Jangaon</option>
+        <option value="bhupalpally">Bhupalpally</option>
+        <option value="sangareddy">Sangareddy</option>
+        <option value="vikarabad">Vikarabad</option>
+        <option value="mahabubabad">Mahabubabad</option>
+        <option value="komaram bheem">Komaram Bheem Asifabad</option>
+        <option value="nagarkurnool">Nagarkurnool</option>
+        <option value="wanaparthy">Wanaparthy</option>
+      </select>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="rating">Rating 4+</button>
+        <button class="filter-btn" data-filter="fee">Fee Under 500</button>
+      </div>
+
+      <div id="results"></div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Login to Continue</h2>
+      <form id="loginForm">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="e.g. vyshnavi" required />
+        <label>Password</label>
+        <input type="password" id="password" placeholder="1234" required />
+        <button type="submit" class="btn-primary" style="width:100%;margin-top:18px;">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Book Appointment</h2>
+      <form id="bookingForm">
+        <input type="hidden" id="docName" />
+        <label>Patient Name</label>
+        <input type="text" id="patientName" required />
+        <label>Email</label>
+        <input type="email" id="patientEmail" required />
+        <label>Date</label>
+        <input type="date" id="apptDate" required />
+        <label>Time</label>
+        <input type="time" id="apptTime" required />
+        <button type="submit" class="btn-primary" style="width:100%;margin-top:18px;">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = '';
+    let currentResults = [];
+
+    // SPECIALTY MAP
+    const specialtyMap = {
+      'throat pain':'ENT','ear pain':'ENT',
+      'headache':'Neurology','stomach pain':'Gastroenterology','eye pain':'Ophthalmology','chest pain':'Cardiology',
+      'joint pain':'Orthopaedics','back pain':'Orthopaedics','skin rash':'Dermatology','hair loss':'Dermatology',
+      'diabetes':'Endocrinology','thyroid':'Endocrinology','fever':'General Medicine','cough':'General Medicine',
+      'kidney stones':'Urology','urinary infection':'Urology','depression':'Psychiatry','anxiety':'Psychiatry',
+      'pregnancy check':'Gynaecology','menstrual issue':'Gynaecology','dental pain':'Dentistry','gum bleeding':'Dentistry',
+      'child fever':'Paediatrics','child vaccination':'Paediatrics','asthma':'Pulmonology','copd':'Pulmonology',
+      'arthritis':'Rheumatology','gout':'Rheumatology','high blood pressure':'Cardiology','high cholesterol':'Cardiology',
+      'obesity':'General Medicine','malnutrition':'General Medicine','influenza':'General Medicine','covid symptoms':'General Medicine',
+      'breast cancer':'Oncology','lung cancer':'Oncology','prostate cancer':'Oncology','stroke':'Neurology',
+      'respiratory infection':'Pulmonology','malaria':'General Medicine','tuberculosis':'Pulmonology','hiv aids':'General Medicine',
+      'hepatitis':'Gastroenterology','measles':'Paediatrics','dengue':'General Medicine','drug abuse':'Psychiatry',
+      'stress':'Psychiatry','hypertension':'Cardiology','heart failure':'Cardiology','chronic kidney disease':'Nephrology',
+      'liver cirrhosis':'Gastroenterology','osteoporosis':'Orthopaedics'
+    };
+
+    // CITIES
+    const cities = [
+      {name:'hyderabad',   lat:17.3850, lng:78.4867},
+      {name:'warangal',    lat:17.9780, lng:79.5940},
+      {name:'nizamabad',   lat:18.6720, lng:78.0940},
+      {name:'khammam',     lat:17.2473, lng:80.1514},
+      {name:'karimnagar',  lat:18.4386, lng:79.1288},
+      {name:'ramagundam',  lat:18.7633, lng:79.4753},
+      {name:'mahbubnagar', lat:16.7488, lng:77.9950},
+      {name:'nalgonda',    lat:17.0570, lng:79.2670},
+      {name:'adilabad',    lat:19.6641, lng:78.5320},
+      {name:'suryapet',    lat:17.1405, lng:79.6232},
+      {name:'miryalaguda', lat:16.8697, lng:79.5651},
+      {name:'jagtial',     lat:18.7900, lng:78.9200},
+      {name:'siddipet',    lat:18.1000, lng:78.8500},
+      {name:'bhadradri',   lat:17.2500, lng:80.9000},
+      {name:'medak',       lat:18.0500, lng:78.2700},
+      {name:'kamareddy',   lat:18.3200, lng:78.3400},
+      {name:'mancherial',  lat:18.8700, lng:79.4400},
+      {name:'peddapalli',  lat:18.6135, lng:79.3800},
+      {name:'jangaon',     lat:17.7200, lng:79.1600},
+      {name:'bhupalpally', lat:18.4300, lng:79.8500},
+      {name:'sangareddy',  lat:17.6200, lng:78.0800},
+      {name:'vikarabad',   lat:17.3400, lng:77.9000},
+      {name:'mahabubabad', lat:17.6000, lng:80.0000},
+      {name:'komaram bheem', lat:19.6600, lng:79.0000},
+      {name:'nagarkurnool', lat:16.4800, lng:78.3200},
+      {name:'wanaparthy',  lat:16.3600, lng:78.0600}
+    ];
+
+    // NAME POOL
+    const namePool = [
+      'Dr. Srinivas Rao','Dr. Amjad Khan','Dr. Gouda Ramesh','Dr. Koorapati Reddy','Dr. V. Prashanth',
+      'Dr. L Ravi Kanth','Dr. Rahul Buggaveeti','Dr. S. Raja Shekar','Dr. Santhosh Konda','Dr. M. Anvesh',
+      'Dr. Chandra Shekar','Dr. Sharath Kumar','Dr. Emmanuel Mede','Dr. M S Emmanuel','Dr. Vikram Reddy',
+      'Dr. Srikanth Reddy','Dr. Ramakrishna Telugu','Dr. Ramesh Dasaroju','Dr. Reddy Prasad','Dr. Vikrant Singh',
+      'Dr. Rambabu Popuri','Dr. V. Sandeep','Dr. Nishkal Prabhu','Dr. P. Pavan','Dr. Bharath Kumar',
+      'Dr. S. Kiran','Dr. Archana Bethala','Dr. Uddalak C.','Dr. D Nageshwar Reddy','Dr. Sundeep Lakhtakia',
+      'Dr. J Sandeep Reddy','Dr. P Narasimha','Dr. C. Suman','Dr. Raju Mulaka','Dr. Arun Singh',
+      'Dr. Sunil Jangala','Dr. Koushik Podduturi','Dr. A. Mahender','Dr. Vivek Sagar','Dr. Keerthi Reddy',
+      'Dr. Ritesh Reddy','Dr. G. Ritesh','Dr. Advaith Sai','Dr. A. Saibaba','Dr. G C V Ramana',
+      'Dr. I.S. Murthy','Dr. A Devender','Dr. Ch. Srilatha','Dr. Neha Macha','Dr. P. Mahesh',
+      'Dr. G. Chandrakanth','Dr. D. Keerthi','Dr. P Kishore','Dr. P Sasi','Dr. Rohit Eye',
+      'Dr. Prana Eye','Dr. Donapati Sunil','Dr. P Sridhar','Dr. N Venkanna','Dr. Bhageerath',
+      'Dr. Kiran Kondapaka','Dr. Bachu Kumar','Dr. Praveen Kumar','Dr. Ponnam Rao','Dr. G. Ravi Kiran',
+      'Dr. K. Gopi','Dr. Pranoy','Dr. J. Mahesh','Dr. B. Venkat Reddy','Dr. D. Sitaram',
+      'Dr. Rajesh Kumar','Dr. Priya Sharma','Dr. Anil Verma','Dr. Meera Nair','Dr. Suresh Babu',
+      'Dr. Lakshmi Devi','Dr. Hari Krishna','Dr. Fatima Begum','Dr. Raj Kumar','Dr. Sneha Patel',
+      'Dr. Mohan Reddy','Dr. Aisha Khan','Dr. Balaji Rao','Dr. Divya Singh','Dr. Naveen Gupta',
+      'Dr. Kavya Reddy','Dr. Omar Ali','Dr. Tejaswi Naidu','Dr. Pooja Mehta','Dr. Kiran Mai',
+      'Dr. Vikram Singh','Dr. Anjali Rao','Dr. Sumanth Kumar','Dr. Rhea Joseph','Dr. Arjun Reddy',
+      'Dr. Nisha Sharma','Dr. Pradeep Das','Dr. Malini Devi','Dr. Rohan Patel','Dr. Shruti Verma',
+      'Dr. Deepak Joshi','Dr. Tara Bai','Dr. Aryan Khan','Dr. Latha Reddy','Dr. Sameer Ahmed'
+    ];
+
+    // GENERATE DOCTORS
+    const specialties = [...new Set(Object.values(specialtyMap))];
+    let specialists = [];
+    let nameIdx = 0;
+    const getNextName = () => namePool[nameIdx++ % namePool.length];
+
+    specialties.forEach(spec => {
+      cities.forEach(city => {
+        const baseFee = {
+          'ENT':700,'Neurology':1100,'Gastroenterology':1300,'Ophthalmology':900,'Cardiology':1200,
+          'Orthopaedics':800,'Dermatology':650,'Endocrinology':950,'General Medicine':500,
+          'Urology':850,'Psychiatry':900,'Gynaecology':750,'Dentistry':600,
+          'Paediatrics':550,'Pulmonology':800,'Rheumatology':850,
+          'Oncology':1500,'Nephrology':900
+        }[spec] || 700;
+
+        const baseRating = 4.1 + Math.random() * 0.9;
+
+        // 15 low fee
+        for (let i = 0; i < 15; i++) {
+          const fee = 200 + i * 20;
+          const cityName = city.name.charAt(0).toUpperCase() + city.name.slice(1);
+          specialists.push({
+            name: getNextName(),
+            address: `${cityName} ${spec} Clinic #${i+1}`,
+            city: city.name,
+            specialty: spec,
+            rating: Number((baseRating - i * 0.03).toFixed(1)),
+            fee,
+            lat: Number((city.lat + (Math.random() - 0.5) * 0.03).toFixed(3)),
+            lng: Number((city.lng + (Math.random() - 0.5) * 0.03).toFixed(3))
+          });
+        }
+
+        // 15 high fee
+        for (let i = 0; i < 15; i++) {
+          const fee = baseFee + i * 30;
+          const cityName = city.name.charAt(0).toUpperCase() + city.name.slice(1);
+          specialists.push({
+            name: getNextName(),
+            address: `${cityName} ${spec} Clinic #${i+16}`,
+            city: city.name,
+            specialty: spec,
+            rating: Number((baseRating - i * 0.03).toFixed(1)),
+            fee,
+            lat: Number((city.lat + (Math.random() - 0.5) * 0.03).toFixed(3)),
+            lng: Number((city.lng + (Math.random() - 0.5) * 0.03).toFixed(3))
+          });
+        }
+      });
+    });
+
+    // DOM ELEMENTS
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const searchArea = document.getElementById('searchArea');
+    const resultsDiv = document.getElementById('results');
+    const problemSelect = document.getElementById('problem');
+    const locationSelect = document.getElementById('location');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const themeToggle = document.getElementById('themeToggle');
+    const loginModal = document.getElementById('loginModal');
+    const bookingModal = document.getElementById('bookingModal');
+    const closeBtns = document.querySelectorAll('.close');
+    const welcomeMsg = document.getElementById('welcomeMsg');
+    const userDisplay = document.getElementById('userDisplay');
+
+    // FUNCTIONS
+    function checkLogin() {
+      const logged = localStorage.getItem('loggedIn') === 'true';
+      loginBtn.style.display = logged ? 'none' : 'flex';
+      logoutBtn.style.display = logged ? 'flex' : 'none';
+      searchArea.classList.toggle('active', logged);
+    }
+
+    function renderResults() {
+      resultsDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Searching for specialists...</p></div>';
+      setTimeout(() => {
+        const specialty = specialtyMap[problemSelect.value];
+        const city = locationSelect.value;
+        let filtered = specialists.filter(d => d.specialty === specialty && d.city === city);
+
+        const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+        if (activeFilter === 'rating') filtered = filtered.filter(d => d.rating >= 4.0);
+        if (activeFilter === 'fee') filtered = filtered.filter(d => d.fee <= 500);
+
+        currentResults = filtered;
+
+        if (filtered.length === 0) {
+          resultsDiv.innerHTML = '<div class="no-results">No doctors found. Try different filters!</div>';
+          return;
+        }
+
+        resultsDiv.innerHTML = filtered.map(doc => `
+          <div class="doctor-card">
+            <div class="doc-img"></div>
+            <div class="doc-info">
+              <div class="doc-name">${doc.name}</div>
+              <div class="doc-spec">${doc.specialty} • ${doc.address}</div>
+              <div class="doc-address">
+                <a href="https://maps.google.com/?q=${doc.lat},${doc.lng}" target="_blank" style="color:var(--primary);text-decoration:none;">
+                  <i class="fas fa-map-marker-alt"></i> View on Map
+                </a>
+              </div>
+              <div class="doc-meta">
+                <span class="rating"><i class="fas fa-star"></i> ${doc.rating}</span>
+                <span class="fee">₹${doc.fee}</span>
+              </div>
+            </div>
+            <button class="book-btn" onclick="openBooking('${doc.name.replace(/'/g, "\\'")}', ${doc.fee})"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        `).join('');
+      }, 800);
+    }
+
+    window.openBooking = (name, fee) => {
+      document.getElementById('docName').value = name;
+      bookingModal.classList.add('active');
+    };
+
+    // EVENT LISTENERS
+    loginBtn.onclick = () => loginModal.classList.add('active');
+
+    logoutBtn.onclick = () => {
+      localStorage.removeItem('loggedIn');
+      localStorage.removeItem('currentUser');
+      currentUser = '';
+      welcomeMsg.style.display = 'none';
+      checkLogin();
+      resultsDiv.innerHTML = '';
+      problemSelect.value = '';
+      locationSelect.value = '';
+      filterBtns.forEach(b => b.classList.remove('active'));
+      document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+    };
+
+    document.getElementById('loginForm').onsubmit = e => {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      if (u !== '' && p === '1234') {
+        localStorage.setItem('loggedIn', 'true');
+        localStorage.setItem('currentUser', u);
+        currentUser = u;
+        userDisplay.textContent = u;
+        welcomeMsg.style.display = 'block';
+        loginModal.classList.remove('active');
+        checkLogin();
+      } else {
+        alert('Invalid! Password must be: 1234\nUsername can be anything (not empty).');
+      }
+    };
+
+    document.getElementById('bookingForm').onsubmit = e => {
+      e.preventDefault();
+      const name = document.getElementById('docName').value;
+      const patient = document.getElementById('patientName').value;
+      const email = document.getElementById('patientEmail').value;
+      const date = document.getElementById('apptDate').value;
+      const time = document.getElementById('apptTime').value;
+      alert(`Booking confirmed!\nDr. ${name}\n${patient} (${email})\n${date} at ${time}`);
+      bookingModal.classList.remove('active');
+      e.target.reset();
+    };
+
+    closeBtns.forEach(btn => {
+      btn.onclick = () => btn.closest('.modal').classList.remove('active');
+    });
+
+    [loginModal, bookingModal].forEach(modal => {
+      modal.addEventListener('click', e => {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+    });
+
+    problemSelect.onchange = locationSelect.onchange = () => {
+      if (problemSelect.value && locationSelect.value) renderResults();
+    };
+
+    filterBtns.forEach(btn => {
+      btn.onclick = () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (problemSelect.value && locationSelect.value) renderResults();
+      };
+    });
+
+    themeToggle.onclick = () => {
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+      document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeToggle.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+    };
+
+    // INIT
+    window.addEventListener('load', () => {
+      const savedUser = localStorage.getItem('currentUser');
+      if (savedUser && localStorage.getItem('loggedIn') === 'true') {
+        currentUser = savedUser;
+        userDisplay.textContent = savedUser;
+        welcomeMsg.style.display = 'block';
+      }
+      checkLogin();
+    });
+  </script>
+</body>
+</html>
