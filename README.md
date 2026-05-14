@@ -51,3 +51,22 @@ medicover-telangana/
 ├── assets/
 ├── README.md
 └── requirements.txt
+Objectives
+Improve accessibility to healthcare services
+Provide digital healthcare management
+Simplify appointment scheduling
+Enhance patient experience
+Future Enhancements
+Online consultation feature
+Medical report upload
+AI-based health assistant
+Payment gateway integration
+Mobile application support
+Applications
+Hospitals
+Clinics
+Healthcare centers
+Online medical service platforms
+
+Author
+Soora Namitha
